@@ -1,0 +1,20 @@
+# 忽略规则
+node_modules/
+dist/
+pwa-dist/
+*.zip
+*.log
+
+# 个人数据与素材（不要提交）
+资料/
+售卖包/
+软著材料/
+*.mp3
+*.pdf
+*.docx
+*.xlsx
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini

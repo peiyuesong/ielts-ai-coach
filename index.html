@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#0b0d12">
+<meta name="color-scheme" content="dark light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="雅思陪练">
+<meta name="mobile-web-app-capable" content="yes">
+<title>雅思陪练 · 6.5 保底 / 7.5 保险</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235b8cff'/%3E%3Ctext x='50' y='68' font-size='54' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EI%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AI陪练">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 顶栏 ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">I</div>
+      <div class="brand-text">
+        <div class="brand-title">雅思陪练 · 中文助教</div>
+        
+      </div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="top-mode" id="topMode">总教练</div>
+    <div class="target-badge" id="targetBadge" data-act="open-settings" role="button" tabindex="0">目标 7.5</div>
+    <button class="icon-btn" data-act="open-settings" aria-label="设置">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <!-- ================= 主内容 ================= -->
+  <main id="main">
+
+    <!-- ========== 1 对话 ========== -->
+    <section class="screen" data-screen="chat">
+      <div class="pills-row" id="chatModes">
+        <button class="pill is-on" data-act="chat-mode" data-mode="coach">总教练</button>
+        <button class="pill" data-act="chat-mode" data-mode="speaking">口语</button>
+        <button class="pill" data-act="chat-mode" data-mode="writing">写作</button>
+        <button class="pill" data-act="chat-mode" data-mode="listening">听力</button>
+        <button class="pill" data-act="chat-mode" data-mode="cet6">六级</button>
+      </div>
+      <div class="chat-status" id="chatStatus"></div>
+
+      <div id="chatEmpty" class="empty">
+        <span class="emoji">🎓</span>
+        <div class="t">说出你的问题，我用中文拆给你听</div>
+        <div class="d">目标 6.5 保底、7.5 保险。可以问规划、丢一段作文、或直接英文开口练。</div>
+        <div class="quick-grid">
+          <button class="quick-card" data-act="quick" data-q="我距离考试还有 8 周，目标 7.5，帮我排一个每天 90 分钟的计划，要具体到练什么。">
+            <div class="qt">8 周冲刺计划</div>
+            <div class="qd">每天 90 分钟怎么分配</div>
+          </button>
+          <button class="quick-card" data-act="quick" data-q="帮我把这段话改成 7 分以上的表达，并说明为什么：I think government should spend money on public transport because it is good.">
+            <div class="qt">一句话升级</div>
+            <div class="qd">6 分表达 → 7 分表达</div>
+          </button>
+          <button class="quick-card" data-act="quick" data-q="口语 Part 2 我总说不满 2 分钟，给我一个能套用的四段结构，并带一个示例。">
+            <div class="qt">Part 2 说不满 2 分钟</div>
+            <div class="qd">四段结构 + 示例</div>
+          </button>
+          <button class="quick-card" data-act="quick" data-q="雅思 6.5 和六级 500 分之间大概什么关系？我该怎么同时准备，时间怎么分？">
+            <div class="qt">雅思 vs 六级</div>
+            <div class="qd">同时备考的时间分配</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="chat-list" id="chatList"></div>
+    </section>
+
+    <!-- ========== 2 口语 ========== -->
+    <section class="screen" data-screen="speaking">
+      <div class="segmented" id="speakParts">
+        <button data-act="speak-part" data-part="1" class="is-on">Part 1</button>
+        <button data-act="speak-part" data-part="2">Part 2</button>
+        <button data-act="speak-part" data-part="3">Part 3</button>
+      </div>
+
+      <div class="field">
+        <label for="speakTopic">话题（来自题库）</label>
+        <select class="select" id="speakTopic" data-sel="speak-topic"></select>
+      </div>
+
+      <div id="speakQuestion" class="q-card">
+        <div class="empty" style="padding:16px 6px">
+          <div class="d">正在读取题库…</div>
+        </div>
+      </div>
+
+      <!-- Part 2 计时 -->
+      <div class="card hidden" id="speakTimerCard">
+        <div class="card-hd">
+          <div class="card-title">Part 2 计时器 <span class="sub">1 分钟准备 + 2 分钟作答</span></div>
+        </div>
+        <div class="timer-ring">
+          <div class="timer-num" id="speakTimerNum">01:00</div>
+          <div class="grow" style="flex:1">
+            <div class="progress"><i id="speakTimerBar" style="width:100%"></i></div>
+            <div class="tiny muted" id="speakTimerPhase" style="margin-top:6px">准备时间</div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:12px">
+          <button class="btn btn-primary" data-act="speak-timer-start" id="speakTimerStart">开始准备</button>
+          <button class="btn" data-act="speak-timer-skip" id="speakTimerSkip">跳过 / 直接作答</button>
+          <button class="btn btn-ghost" data-act="speak-timer-reset">重置</button>
+        </div>
+      </div>
+
+      <!-- 作答 -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">你的回答 <span class="sub" id="speakRecHint">说话或打字</span></div>
+          <div class="grow"></div>
+          <span class="badge" id="speakRecBadge">未开始</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-accent" data-act="speak-mic" id="speakMicBtn">🎤 开始说话</button>
+          <button class="btn btn-ghost btn-sm" data-act="speak-clear">清空</button>
+        </div>
+        <div class="field">
+          <textarea class="textarea transcript" id="speakText" placeholder="点上面的麦克风直接说英文；不支持语音的浏览器在这里打字。说完点「提交评分」。"></textarea>
+          <div class="hint" id="speakTextHint">支持语音输入时会自动转写，可边写边改。</div>
+        </div>
+        <button class="btn btn-primary btn-block" data-act="speak-submit" id="speakSubmit" style="margin-top:10px">提交评分（四项 + 6.5/7.5 版本）</button>
+        <div id="speakError"></div>
+      </div>
+
+      <div id="speakResult"></div>
+    </section>
+
+    <!-- ========== 3 写作 ========== -->
+    <section class="screen" data-screen="writing">
+      <div class="segmented" id="writeTasks">
+        <button data-act="write-task" data-task="1">Task 1</button>
+        <button data-act="write-task" data-task="2" class="is-on">Task 2</button>
+      </div>
+
+      <div class="field">
+        <label for="writeTopic">题目（来自题库）</label>
+        <select class="select" id="writeTopic" data-sel="write-topic"></select>
+        <div class="row" style="margin-top:8px">
+          <button class="btn btn-sm btn-ghost" data-act="write-custom">✎ 改用自定义题目</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="writeCustomCard">
+        <div class="field" style="margin-top:0">
+          <label for="writeCustom">自定义题目 / Task 1 图表描述</label>
+          <textarea class="textarea" id="writeCustom" style="min-height:90px" placeholder="粘贴题目原文，或描述图表（Task 1）。"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card" id="writeQuestion">
+        <div class="empty" style="padding:16px 6px"><div class="d">正在读取题库…</div></div>
+      </div>
+
+      <div class="card hidden" id="writeTimerCard">
+        <div class="card-hd">
+          <div class="card-title">Task 2 计时 <span class="sub">40 分钟</span></div>
+          <div class="grow"></div>
+          <span class="badge" id="writeTimerBadge">未开始</span>
+        </div>
+        <div class="timer-ring">
+          <div class="timer-num" id="writeTimerNum">40:00</div>
+          <div class="grow" style="flex:1">
+            <div class="progress"><i id="writeTimerBar" style="width:100%"></i></div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn btn-sm" data-act="write-timer-start">开始计时</button>
+          <button class="btn btn-sm btn-ghost" data-act="write-timer-stop">暂停 / 重置</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">你的作文</div>
+          <div class="grow"></div>
+          <span class="badge" id="writeWordBadge">0 词</span>
+        </div>
+        <textarea class="textarea write-area" id="writeText" placeholder="在这里写。也可以先手写，再打字贴进来。Task 2 建议 250 词以上，40 分钟内完成。"></textarea>
+        <div class="wc-row">
+          <span>词数 <span class="num" id="writeWordCount">0</span></span>
+          <span class="muted" id="writeWordTip">Task 2 目标 ≥ 250 词</span>
+          <span class="muted" style="margin-left:auto">字符 <span id="writeCharCount">0</span></span>
+        </div>
+        <button class="btn btn-primary btn-block" data-act="write-submit" id="writeSubmit" style="margin-top:10px">提交批改（四项 + 逐句 + 7.5 全文）</button>
+        <div id="writeError"></div>
+      </div>
+
+      <div id="writeResult"></div>
+    </section>
+
+    <!-- ========== 4 听力 ========== -->
+    <section class="screen" data-screen="listening">
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">选音频 <span class="sub">剑雅真题听力</span></div>
+          <div class="grow"></div>
+          <span class="badge" id="audioCountBadge">—</span>
+        </div>
+        <div class="field" style="margin-top:0">
+          <label for="audioBook">剑桥雅思</label>
+          <select class="select" id="audioBook" data-sel="audio-book"></select>
+        </div>
+        <div class="row" style="margin-top:10px;gap:9px">
+          <div class="field grow" style="margin-top:0">
+            <label for="audioTest">Test</label>
+            <select class="select" id="audioTest" data-sel="audio-test"></select>
+          </div>
+          <div class="field grow" style="margin-top:0">
+            <label for="audioSection">Section</label>
+            <select class="select" id="audioSection" data-sel="audio-section"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="audio-card" id="audioCard">
+        <div class="audio-title" id="audioTitle">选择上面的音频</div>
+        <div class="audio-sub" id="audioPath">—</div>
+        <div class="seek" id="audioSeek">
+          <div class="seek-track"><i id="audioProgress"></i></div>
+        </div>
+        <div class="audio-time">
+          <span id="audioCur">00:00</span>
+          <span id="audioDur">--:--</span>
+        </div>
+        <div class="audio-ctrls">
+          <button class="round-btn" data-act="audio-back" aria-label="回退 5 秒" title="回退 5 秒">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          </button>
+          <button class="round-btn big" data-act="audio-toggle" id="audioToggle" aria-label="播放">
+            <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="iconPause" viewBox="0 0 24 24" fill="currentColor" class="hidden"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <button class="round-btn" data-act="audio-loop" id="audioLoopBtn" aria-label="循环本段" title="循环本段">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+        <div class="rate-pills">
+          <button class="pill" data-act="audio-rate" data-rate="0.75">0.75×</button>
+          <button class="pill is-on" data-act="audio-rate" data-rate="1">1.0×</button>
+          <button class="pill" data-act="audio-rate" data-rate="1.25">1.25×</button>
+        </div>
+        <div class="note warn" id="audioNote" style="margin-top:12px;display:none"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">听写 / 精听 <span class="sub">边听边打</span></div>
+          <div class="grow"></div>
+          <span class="badge" id="dictWordBadge">0 词</span>
+        </div>
+        <textarea class="textarea dictation" id="dictText" placeholder="把你听到的内容写下来。听不清的地方用 ??? 占位，AI 会告诉你是哪里漏了。"></textarea>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn btn-primary" data-act="dict-submit" id="dictSubmit">提交，让 AI 比对</button>
+          <button class="btn btn-ghost" data-act="dict-clear">清空</button>
+        </div>
+        <div class="hint tiny muted" style="margin-top:6px">AI 没有音频原文，会明确标注「推断」，不会假装有标准答案。</div>
+        <div id="dictError"></div>
+      </div>
+
+      <div id="dictResult"></div>
+      <audio id="player" preload="metadata"></audio>
+    </section>
+
+    <!-- ========== 5 我的 ========== -->
+    <section class="screen" data-screen="me">
+      <div class="profile-card">
+        <div class="hi">你好，今天也来练 90 分钟</div>
+        <div class="goal" id="meGoal">目标 7.5 <small>（6.5 保底）</small></div>
+        <div class="meta">
+          <div><b id="meRecords">0</b>条记录</div>
+          <div><b id="meDue">0</b>个待复习词</div>
+          <div><b id="meWords">0</b>词库</div>
+        </div>
+      </div>
+
+      <div class="section-title">练习</div>
+      <div class="card" style="padding:2px 14px">
+        <div class="menu-list">
+          <button class="menu-item" data-act="open-vocab">
+            <div class="mi-ic">🃏</div>
+            <div class="mi-t">
+              <div class="mi-title">词汇闪卡</div>
+              <div class="mi-desc" id="vocabMenuDesc">间隔重复记忆 + 听音拼写</div>
+            </div>
+            <div class="mi-arrow">›</div>
+          </button>
+          <button class="menu-item" data-act="open-records">
+            <div class="mi-ic">📄</div>
+            <div class="mi-t">
+              <div class="mi-title">我的记录</div>
+              <div class="mi-desc">批改 / 口语作答，可查看、删除、导出 JSON</div>
+            </div>
+            <div class="mi-arrow">›</div>
+          </button>
+          <button class="menu-item" data-act="open-supervision">
+            <div class="mi-ic">📊</div>
+            <div class="mi-t">
+              <div class="mi-title">学习监督</div>
+              <div class="mi-desc">目标 / 倒计时 / 今日任务 / 番茄钟 / 模考 / 错题 / 成就</div>
+            </div>
+            <div class="mi-arrow">›</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-title">最近记录</div>
+      <div id="meRecordsList"></div>
+
+      <div class="section-title">数据与设置</div>
+      <div class="card" style="padding:2px 14px">
+        <div class="menu-list">
+          <button class="menu-item" data-act="open-settings">
+            <div class="mi-ic">⚙️</div>
+            <div class="mi-t">
+              <div class="mi-title">API 与设置</div>
+              <div class="mi-desc" id="meApiDesc">未配置 Key</div>
+            </div>
+            <div class="mi-arrow">›</div>
+          </button>
+          <button class="menu-item" data-act="open-prompts">
+            <div class="mi-ic">📝</div>
+            <div class="mi-t">
+              <div class="mi-title">提示词（可微调）</div>
+              <div class="mi-desc">查看并编辑每个模式的 system prompt</div>
+            </div>
+            <div class="mi-arrow">›</div>
+          </button>
+          <button class="menu-item" data-act="toggle-theme">
+            <div class="mi-ic">🌓</div>
+            <div class="mi-t">
+              <div class="mi-title">深色 / 浅色</div>
+              <div class="mi-desc" id="meThemeDesc">当前：深色</div>
+            </div>
+            <div class="mi-arrow">›</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="card" id="dataStatusCard" style="margin-top:12px">
+        <div class="card-title">数据状态</div>
+        <div id="dataStatusBody" class="small muted">检查中…</div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="card-title">关于</div>
+        <div class="small muted" style="line-height:1.7">
+          · 所有设置与记录只存在这台设备的浏览器里，不会上传到任何第三方。<br>
+          · 对话内容会直接发给你填写的 API 服务商。<br>
+          · 断网也能打开（本页文件全在本地），但批改/对话需要联网。<br>
+          · 手机和电脑的配置不互通，换设备要重新填 API Key。
+        </div>
+      </div>
+      <div class="spacer-20"></div>
+    </section>
+    <!-- ========== 6 监督 ========== -->
+    <section class="screen" data-screen="supervise">
+      <div class="sup-wrap" id="supRoot"></div>
+    </section>
+
+
+  </main>
+
+  <!-- ================= 对话输入区 ================= -->
+  <div class="composer is-active" id="composer">
+    <button class="mic-btn" data-act="chat-mic" id="chatMicBtn" aria-label="语音输入">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+    </button>
+    <textarea id="chatInput" rows="1" placeholder="问规划、丢作文、或用英文开口…" enterkeyhint="send"></textarea>
+    <button class="send-btn" data-act="chat-send" id="chatSend">发送</button>
+  </div>
+
+  <!-- ================= 底部 Tab ================= -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab is-on" data-tab="chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.6-4.7A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>
+      <span>对话</span>
+    </button>
+    <button class="tab" data-tab="speaking">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8 21h8"/></svg>
+      <span>口语</span>
+    </button>
+    <button class="tab" data-tab="writing">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      <span>写作</span>
+    </button>
+    <button class="tab" data-tab="listening">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4.5" height="7" rx="2"/><rect x="17" y="14" width="4.5" height="7" rx="2"/></svg>
+      <span>听力</span>
+    </button>
+    <button class="tab" data-tab="supervise">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+      <span>监督</span>
+    </button>
+
+    <button class="tab" data-tab="me">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ================= 设置面板 ================= -->
+<div class="backdrop" id="backdrop" data-act="close-settings"></div>
+<section class="sheet" id="settingsSheet" aria-modal="true" role="dialog" aria-label="设置">
+  <div class="sheet-grip"></div>
+  <div class="sheet-hd">
+    <div class="t">设置</div>
+    <button class="icon-btn" data-act="close-settings" aria-label="关闭">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="note">
+      Key 只存在本机浏览器（localStorage，前缀 <code>ielts_</code>），不会上传到任何第三方。
+      <strong>手机和电脑的配置不互通</strong>，换设备请重新填写。
+    </div>
+
+    <div class="section-title">快速预设</div>
+    <div class="preset-grid" id="presetGrid">
+      <button class="preset-btn" data-act="preset" data-preset="deepseek">
+        <div class="pn">DeepSeek</div>
+        <div class="pm">api.deepseek.com/v1 · deepseek-chat</div>
+      </button>
+      <button class="preset-btn" data-act="preset" data-preset="kimi">
+        <div class="pn">Kimi 月之暗面</div>
+        <div class="pm">api.moonshot.cn/v1 · kimi-k2-0905-preview</div>
+      </button>
+      <button class="preset-btn" data-act="preset" data-preset="zhipu">
+        <div class="pn">智谱 GLM</div>
+        <div class="pm">open.bigmodel.cn/api/paas/v4 · glm-4-plus</div>
+      </button>
+      <button class="preset-btn" data-act="preset" data-preset="openai">
+        <div class="pn">OpenAI</div>
+        <div class="pm">api.openai.com/v1 · gpt-4o-mini</div>
+      </button>
+      <button class="preset-btn" data-act="preset" data-preset="custom">
+        <div class="pn">自定义</div>
+        <div class="pm">任何 OpenAI 兼容接口</div>
+      </button>
+    </div>
+
+    <div class="field">
+      <label for="setBaseUrl">API Base URL</label>
+      <input class="input" id="setBaseUrl" type="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://api.deepseek.com/v1">
+      <div class="hint">填到 <code>/v1</code> 为止，程序会自动拼 <code>/chat/completions</code>。</div>
+    </div>
+
+    <div class="field">
+      <label for="setKey">API Key</label>
+      <div class="row">
+        <input class="input grow" id="setKey" type="password" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="sk-...">
+        <button class="btn btn-sm" data-act="toggle-key" id="toggleKeyBtn">显示</button>
+      </div>
+      <div class="hint">只在本机保存。不要把 Key 发给别人，也不要把这个页面连 Key 一起传出去。</div>
+    </div>
+
+    <div class="field">
+      <label for="setModel">模型名</label>
+      <input class="input" id="setModel" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="deepseek-chat">
+    </div>
+
+    <div class="field">
+      <label>temperature（越高越发散，批改建议 0.3–0.7）</label>
+      <div class="row">
+        <input type="range" id="setTemp" min="0" max="1.5" step="0.1" value="0.7" style="flex:1">
+        <span class="temp-val" id="tempVal" style="min-width:2.4em;text-align:right">0.7</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="setTarget">目标分（顶部徽章显示）</label>
+      <select class="select" id="setTarget">
+        <option value="6.5">6.5（保底）</option>
+        <option value="7" selected>7.0</option>
+        <option value="7.5">7.5（保险）</option>
+        <option value="8">8.0</option>
+      </select>
+    </div>
+
+    <div class="section-title">高级</div>
+    <div class="switch-row">
+      <div class="sl">
+        <div class="st">非流式输出</div>
+        <div class="sd">接口不支持 <code>stream:true</code> 时打开，等待时间会变长</div>
+      </div>
+      <div class="switch" id="setStream" data-act="toggle-stream" role="switch" aria-checked="false"></div>
+    </div>
+    <div class="switch-row">
+      <div class="sl">
+        <div class="st">深色模式</div>
+        <div class="sd">默认深色，浅色在强光下更清楚</div>
+      </div>
+      <div class="switch is-on" id="setTheme" data-act="toggle-theme-switch" role="switch" aria-checked="true"></div>
+    </div>
+
+    <div class="btn-row" style="margin-top:14px">
+      <button class="btn btn-accent" data-act="test-api" id="testApiBtn">测试连接</button>
+      <button class="btn btn-primary" data-act="save-settings" id="saveSettingsBtn">保存</button>
+    </div>
+    <div id="testResult" class="test-result"></div>
+
+    <div class="spacer-12"></div>
+    <button class="btn btn-ghost btn-block" data-act="open-prompts">📝 查看 / 编辑提示词</button>
+    <div class="spacer-20"></div>
+    <div class="tiny muted" style="line-height:1.6">
+      默认 Base URL：<code>https://api.deepseek.com/v1</code>，默认模型：<code>deepseek-chat</code>。
+      如果 401 请检查 Key；404 多半是 URL 少了 <code>/v1</code> 或模型名写错；429 请等一会儿。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 提示词面板 ================= -->
+<section class="fullpanel" id="promptsPanel" aria-modal="true" role="dialog" aria-label="提示词">
+  <div class="panel-hd">
+    <button class="icon-btn" data-act="close-prompts" aria-label="返回">‹</button>
+    <div class="t">提示词（system prompt）</div>
+  </div>
+  <div class="panel-body">
+    <div class="note warn">
+      改坏了会影响评分质量。建议只微调「目标分」「输出格式」相关句子，改完点保存。
+    </div>
+    <div class="field">
+      <label for="promptMode">模式</label>
+      <select class="select" id="promptMode" data-sel="prompt-mode">
+        <option value="coach">总教练</option>
+        <option value="speaking">口语</option>
+        <option value="writing">写作</option>
+        <option value="listening">听力</option>
+        <option value="cet6">六级</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="promptText">内容（中文，英文例句请附中文翻译）</label>
+      <textarea class="textarea" id="promptText" style="min-height:320px;font-size:15px;line-height:1.6"></textarea>
+      <div class="hint">已保存到 localStorage 的 <code>ielts_prompts</code>。点「恢复默认」只恢复当前模式。</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" data-act="save-prompt">保存当前模式</button>
+      <button class="btn btn-danger" data-act="reset-prompt">恢复默认</button>
+    </div>
+    <div class="btn-row" style="margin-top:9px">
+      <button class="btn btn-ghost" data-act="reset-all-prompts">恢复全部模式的默认值</button>
+    </div>
+    <div class="spacer-20"></div>
+  </div>
+</section>
+
+<!-- ================= 词汇面板 ================= -->
+<section class="fullpanel" id="vocabPanel" aria-modal="true" role="dialog" aria-label="词汇闪卡">
+  <div class="panel-hd">
+    <button class="icon-btn" data-act="close-vocab" aria-label="返回">‹</button>
+    <div class="t">词汇闪卡</div>
+    <button class="btn btn-sm btn-ghost" data-act="vocab-mode" id="vocabModeBtn">拼写模式</button>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <span class="badge badge-accent" id="vocabDueBadge">待复习 0</span>
+      <span class="badge" id="vocabTotalBadge">词库 0</span>
+      <div class="grow"></div>
+      <span class="tiny muted" id="vocabProgress">—</span>
+    </div>
+
+    <div class="vocab-stage" id="vocabStage">
+      <div class="flashcard" id="flashcard" data-act="vocab-flip">
+        <div class="face front">
+          <div class="word" id="vocabWord">—</div>
+          <div class="ph" id="vocabPhonetic"></div>
+          <button class="speak-chip" data-act="vocab-speak" id="vocabSpeak">🔊 听发音</button>
+          <div class="tip">点卡片翻面</div>
+        </div>
+        <div class="face back">
+          <div class="mean" id="vocabMean">—</div>
+          <div class="sect hidden" id="vocabCollSect">搭配</div>
+          <div class="coll" id="vocabColl"></div>
+          <div class="sect hidden" id="vocabEgSect">例句</div>
+          <div class="eg" id="vocabEg"></div>
+          <div class="eg-zh" id="vocabEgZh"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grade-row" id="gradeRow">
+      <button class="grade-btn forgot" data-act="vocab-grade" data-q="0" disabled>
+        <span class="g1">忘了</span><span class="g2">明天再来</span>
+      </button>
+      <button class="grade-btn fuzzy" data-act="vocab-grade" data-q="3" disabled>
+        <span class="g1">模糊</span><span class="g2">短间隔</span>
+      </button>
+      <button class="grade-btn know" data-act="vocab-grade" data-q="5" disabled>
+        <span class="g1">记得</span><span class="g2">拉长间隔</span>
+      </button>
+    </div>
+
+    <!-- 拼写模式 -->
+    <div class="card hidden" id="spellCard">
+      <div class="card-hd">
+        <div class="card-title">听音拼写</div>
+        <div class="grow"></div>
+        <button class="btn btn-sm btn-ghost" data-act="vocab-speak">🔊 再听一次</button>
+      </div>
+      <input class="input" id="spellInput" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="听发音，拼出这个单词">
+      <div class="btn-row" style="margin-top:9px">
+        <button class="btn btn-primary" data-act="spell-check">检查</button>
+        <button class="btn btn-ghost" data-act="spell-reveal">不会，看答案</button>
+      </div>
+      <div id="spellFeedback" class="test-result"></div>
+    </div>
+
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn btn-ghost" data-act="vocab-next">下一个 →</button>
+      <button class="btn btn-ghost" data-act="vocab-reset">重置进度</button>
+    </div>
+
+    <div class="note" style="margin-top:12px">
+      SM-2 简化版：忘了 → 明天重来；模糊 → 短间隔；记得 → 间隔按 ease 拉长。进度只存本机。
+    </div>
+    <div class="spacer-20"></div>
+  </div>
+</section>
+
+<!-- ================= 记录面板 ================= -->
+<section class="fullpanel" id="recordsPanel" aria-modal="true" role="dialog" aria-label="我的记录">
+  <div class="panel-hd">
+    <button class="icon-btn" data-act="close-records" aria-label="返回">‹</button>
+    <div class="t">我的记录</div>
+    <button class="btn btn-sm btn-ghost" data-act="export-records">导出 JSON</button>
+  </div>
+  <div class="panel-body">
+    <div id="recordsListView">
+      <div class="pills-row" id="recordFilters">
+        <button class="pill is-on" data-act="record-filter" data-filter="all">全部</button>
+        <button class="pill" data-act="record-filter" data-filter="speaking">口语</button>
+        <button class="pill" data-act="record-filter" data-filter="writing">写作</button>
+        <button class="pill" data-act="record-filter" data-filter="listening">听力</button>
+      </div>
+      <div id="recordsList"></div>
+    </div>
+    <div id="recordDetailView" class="hidden">
+      <button class="btn btn-sm btn-ghost" data-act="record-back" style="margin-bottom:10px">‹ 返回列表</button>
+      <div class="card" id="recordDetailMeta"></div>
+      <div class="card" style="margin-top:12px">
+        <div class="card-title">题目 / 原文</div>
+        <div id="recordDetailAnswer" class="md"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="card-title">AI 反馈</div>
+        <div id="recordDetailFeedback" class="md"></div>
+      </div>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn btn-ghost" data-act="record-copy">复制反馈</button>
+        <button class="btn btn-danger" data-act="record-delete">删除这条</button>
+      </div>
+      <div class="spacer-20"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Toast ================= -->
+<div id="toast-wrap" aria-live="polite"></div>
+
+<noscript>
+  <div style="padding:24px;color:#fff;background:#111;font-size:16px">这个页面需要 JavaScript。请在浏览器设置里打开后刷新。</div>
+</noscript>
+
+<script src="core.js?v=20261207a"></script>
+<script src="data/audio.js?v=20261207a"></script>
+<script src="app.js?v=20261207a"></script>
+<script src="supervision.js?v=20261207a"></script>
+<script>
+  var host = location.hostname;
+  var isHosted = /(^|\.)pages\.dev$/i.test(host) || (location.protocol === 'https:');
+  if (isHosted && 'serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  } else if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+    // 本地版不注册 SW；顺手清掉以前注册过的，避免旧缓存
+    navigator.serviceWorker.getRegistrations().then(function (rs) {
+      rs.forEach(function (r) { r.unregister(); });
+    }).catch(function () {});
+  }
+</script>
+<script>
+/* 深链：index.html#me / #speaking / #writing / #listening / #supervise / #chat */
+(function () {
+  function go() {
+    var h = (location.hash || '').replace('#', '');
+    if (!h) return;
+    var b = document.querySelector('[data-tab="' + h + '"]');
+    if (b) b.click();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 500); });
+  else setTimeout(go, 500);
+})();
+</script>
+</body>
+</html>
