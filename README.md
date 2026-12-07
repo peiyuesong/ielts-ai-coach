@@ -1,5 +1,17 @@
 # 英语AI陪练 · 学习监督系统
 
+[![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+[![PWA](https://img.shields.io/badge/PWA-ready-5b8cff.svg)](docs/部署.md)
+[![No build](https://img.shields.io/badge/build-none-brightgreen.svg)](#)
+[![Vanilla JS](https://img.shields.io/badge/vanilla-JS-yellow.svg)](#)
+[![Zero deps](https://img.shields.io/badge/dependencies-0-success.svg)](#)
+
+**English** · A zero-backend, browser-based IELTS / CET-6 practice app: speaking timer with 4-criteria scoring, writing correction, listening playback with dictation diff, 4 vocabulary decks with spaced repetition, intensive reading, and a study supervisor with weekly reports.
+No build step, no framework, no server — just static files. Bring your own OpenAI-compatible API key.
+
+---
+
+
 > 一个纯前端的雅思 / 六级 AI 陪练工具：口语计时与评分、写作批改、听力播放与听写、四套词汇卡、精读工作台、学习监督与周报。
 > 无需后端，浏览器打开即用；可以本地跑、局域网跑，也可以部署成网页应用（PWA）。
 
@@ -43,6 +55,19 @@ npx serve .
 
 把整个目录上传到 Cloudflare Pages / GitHub Pages / 任意静态空间即可。
 以 https 访问时支持「添加到主屏幕」（PWA），见 [docs/部署.md](docs/部署.md)。
+
+
+## 一键部署
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/peiyuesong/ielts-ai-coach)
+
+> 点上面的按钮 → 授权 Netlify → 自动拉取本仓库并部署，几十秒后得到一个 `https://xxx.netlify.app` 网址。
+> 纯静态，无需构建命令，发布目录填 `/` 即可。
+
+**Cloudflare Pages 手动部署**：Dashboard → Pages → Create a project → Connect to Git → 选本仓库 →
+Framework preset 选 `None`，Build command 留空，Output directory 填 `/` → Save and Deploy。
+
+**本地 / 其他**：见 [docs/部署.md](docs/部署.md)。
 
 ## 配置 API Key
 
